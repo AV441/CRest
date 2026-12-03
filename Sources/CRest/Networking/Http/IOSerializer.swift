@@ -129,6 +129,9 @@ public extension IODownloadResponseSerializer where Self: IOSerializer {
                       _ response: HTTPURLResponse?) throws -> T where T: Response {
         try serialize(try Data(contentsOf: fileURL), decoder, request, response)
     }
+}
+
+public extension IODownloadResponseSerializer {
     
     func serialize(_ fileURL: URL,
                    _ chunkSize: Int,
